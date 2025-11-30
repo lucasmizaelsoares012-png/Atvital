@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rede Social - Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="auth-container" id="login-container">
+        <h2>Fazer Login</h2>
+        <input type="text" id="login-nome" placeholder="Nome de Usuário (Ex: lucas)">
+        <input type="password" id="login-senha" placeholder="Senha (Ex: 123)">
+        <button onclick="handleLogin()">Entrar</button>
+        <p id="login-status" class="status-message"></p>
+        
+        <hr>
+        <p class="small-text">Não tem conta? <a href="#" onclick="toggleAuth('register')">Criar Conta</a></p>
+        <p class="small-text">Usuários de Teste: lucas/123 e ana/abc</p>
+    </div>
+
+    <div class="auth-container hidden" id="register-container">
+        <h2>Criar Nova Conta</h2>
+        <input type="text" id="register-nome" placeholder="Nome de Usuário Desejado">
+        <input type="password" id="register-senha" placeholder="Senha">
+        <button onclick="handleRegister()">Cadastrar</button>
+        <p id="register-status" class="status-message"></p>
+        
+        <hr>
+        <p class="small-text">Já tem conta? <a href="#" onclick="toggleAuth('login')">Fazer Login</a></p>
+    </div>
+
+
+    <div class="chat-container hidden" id="chat-container">
+        <header class="chat-header">
+            <h1 id="chat-title">Conversa com...</h1>
+            <span id="logged-user" class="logged-user-info"></span>
+        </header>
+
+        <div class="message-history" id="message-history">
+            </div>
+
+        <footer class="chat-footer">
+            <input type="text" id="message-input" placeholder="Digite sua mensagem...">
+            <button onclick="handleSendMessage()">Enviar</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
